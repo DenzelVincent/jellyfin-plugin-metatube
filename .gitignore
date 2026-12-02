@@ -193,3 +193,6 @@ coverage*.json
 .DS_Store
 Thumbs.db
 *.zip
+
+# 临时目录
+/tmp/
