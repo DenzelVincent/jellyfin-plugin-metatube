@@ -1,68 +1,91 @@
 <h1 align="center">Jellyfin Plugin MetaTube</h1>
-<p align="center"><b>English | <a href="README.ja.md">日本語</a></b></p>
 
 <p align="center">
-<img alt="Plugin Banner" src="https://metatube-community.github.io/images/banner-dark.png"/>
-<br/>
-<br/>
-
-<a href="https://github.com/DenzelVincent/jellyfin-plugin-metatube/actions">
-<img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/DenzelVincent/jellyfin-plugin-metatube/release.yml?branch=main&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyBmaWxsPSJ3aGl0ZXNtb2tlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNMCAxLjc1QzAgLjc4NC43ODQgMCAxLjc1IDBoMy41QzYuMjE2IDAgNyAuNzg0IDcgMS43NXYzLjVBMS43NSAxLjc1IDAgMCAxIDUuMjUgN0g0djRhMSAxIDAgMCAwIDEgMWg0di0xLjI1QzkgOS43ODQgOS43ODQgOSAxMC43NSA5aDMuNWMuOTY2IDAgMS43NS43ODQgMS43NSAxLjc1djMuNUExLjc1IDEuNzUgMCAwIDEgMTQuMjUgMTZoLTMuNUExLjc1IDEuNzUgMCAwIDEgOSAxNC4yNXYtLjc1SDVBMi41IDIuNSAwIDAgMSAyLjUgMTFWN2gtLjc1QTEuNzUgMS43NSAwIDAgMSAwIDUuMjVabTEuNzUtLjI1YS4yNS4yNSAwIDAgMC0uMjUuMjV2My41YzAgLjEzOC4xMTIuMjUuMjUuMjVoMy41YS4yNS4yNSAwIDAgMCAuMjUtLjI1di0zLjVhLjI1LjI1IDAgMCAwLS4yNS0uMjVabTkgOWEuMjUuMjUgMCAwIDAtLjI1LjI1djMuNWMwIC4xMzguMTEyLjI1LjI1LjI1aDMuNWEuMjUuMjUgMCAwIDAgLjI1LS4yNXYtMy41YS4yNS4yNSAwIDAgMC0uMjUtLjI1WiIvPjwvc3ZnPg%3D%3D">
+<a href="https://github.com/DenzelVincent/jellyfin-plugin-metatube/actions/workflows/release.yml">
+<img alt="Release" src="https://img.shields.io/github/actions/workflow/status/DenzelVincent/jellyfin-plugin-metatube/release.yml?branch=main">
 </a>
-<img alt="GitHub top language" src="https://img.shields.io/github/languages/top/metatube-community/jellyfin-plugin-metatube?color=%23239120&label=.NET&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyBmaWxsPSJ3aGl0ZXNtb2tlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJtMTEuMjggMy4yMiA0LjI1IDQuMjVhLjc1Ljc1IDAgMCAxIDAgMS4wNmwtNC4yNSA0LjI1YS43NDkuNzQ5IDAgMCAxLTEuMjc1LS4zMjYuNzQ5Ljc0OSAwIDAgMSAuMjE1LS43MzRMMTMuOTQgOGwtMy43Mi0zLjcyYS43NDkuNzQ5IDAgMCAxIC4zMjYtMS4yNzUuNzQ5Ljc0OSAwIDAgMSAuNzM0LjIxNVptLTYuNTYgMGEuNzUxLjc1MSAwIDAgMSAxLjA0Mi4wMTguNzUxLjc1MSAwIDAgMSAuMDE4IDEuMDQyTDIuMDYgOGwzLjcyIDMuNzJhLjc0OS43NDkgMCAwIDEtLjMyNiAxLjI3NS43NDkuNzQ5IDAgMCAxLS43MzQtLjIxNUwuNDcgOC41M2EuNzUuNzUgMCAwIDEgMC0xLjA2WiIvPjwvc3ZnPg%3D%3D">
+<a href="https://github.com/DenzelVincent/jellyfin-plugin-metatube/releases">
+<img alt="Releases" src="https://img.shields.io/github/v/release/DenzelVincent/jellyfin-plugin-metatube?include_prereleases">
+</a>
+<a href="https://github.com/DenzelVincent/jellyfin-plugin-metatube/releases">
+<img alt="Downloads" src="https://img.shields.io/github/downloads/DenzelVincent/jellyfin-plugin-metatube/total">
+</a>
 <a href="https://github.com/DenzelVincent/jellyfin-plugin-metatube/blob/main/LICENSE">
-<img alt="License" src="https://img.shields.io/github/license/DenzelVincent/jellyfin-plugin-metatube?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyBmaWxsPSJ3aGl0ZXNtb2tlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNOC43NS43NVYyaC45ODVjLjMwNCAwIC42MDMuMDguODY3LjIzMWwxLjI5LjczNmMuMDM4LjAyMi4wOC4wMzMuMTI0LjAzM2gyLjIzNGEuNzUuNzUgMCAwIDEgMCAxLjVoLS40MjdsMi4xMTEgNC42OTJhLjc1Ljc1IDAgMCAxLS4xNTQuODM4bC0uNTMtLjUzLjUyOS41MzEtLjAwMS4wMDItLjAwMi4wMDItLjAwNi4wMDYtLjAwNi4wMDUtLjAxLjAxLS4wNDUuMDRjLS4yMS4xNzYtLjQ0MS4zMjctLjY4Ni40NUMxNC41NTYgMTAuNzggMTMuODggMTEgMTMgMTFhNC40OTggNC40OTggMCAwIDEtMi4wMjMtLjQ1NCAzLjU0NCAzLjU0NCAwIDAgMS0uNjg2LS40NWwtLjA0NS0uMDQtLjAxNi0uMDE1LS4wMDYtLjAwNi0uMDA0LS4wMDR2LS4wMDFhLjc1Ljc1IDAgMCAxLS4xNTQtLjgzOEwxMi4xNzggNC41aC0uMTYyYy0uMzA1IDAtLjYwNC0uMDc5LS44NjgtLjIzMWwtMS4yOS0uNzM2YS4yNDUuMjQ1IDAgMCAwLS4xMjQtLjAzM0g4Ljc1VjEzaDIuNWEuNzUuNzUgMCAwIDEgMCAxLjVoLTYuNWEuNzUuNzUgMCAwIDEgMC0xLjVoMi41VjMuNWgtLjk4NGEuMjQ1LjI0NSAwIDAgMC0uMTI0LjAzM2wtMS4yODkuNzM3Yy0uMjY1LjE1LS41NjQuMjMtLjg2OS4yM2gtLjE2MmwyLjExMiA0LjY5MmEuNzUuNzUgMCAwIDEtLjE1NC44MzhsLS41My0uNTMuNTI5LjUzMS0uMDAxLjAwMi0uMDAyLjAwMi0uMDA2LjAwNi0uMDE2LjAxNS0uMDQ1LjA0Yy0uMjEuMTc2LS40NDEuMzI3LS42ODYuNDVDNC41NTYgMTAuNzggMy44OCAxMSAzIDExYTQuNDk4IDQuNDk4IDAgMCAxLTIuMDIzLS40NTQgMy41NDQgMy41NDQgMCAwIDEtLjY4Ni0uNDVsLS4wNDUtLjA0LS4wMTYtLjAxNS0uMDA2LS4wMDYtLjAwNC0uMDA0di0uMDAxYS43NS43NSAwIDAgMS0uMTU0LS44MzhMMi4xNzggNC41SDEuNzVhLjc1Ljc1IDAgMCAxIDAtMS41aDIuMjM0YS4yNDkuMjQ5IDAgMCAwIC4xMjUtLjAzM2wxLjI4OC0uNzM3Yy4yNjUtLjE1LjU2NC0uMjMuODY5LS4yM2guOTg0Vi43NWEuNzUuNzUgMCAwIDEgMS41IDBabTIuOTQ1IDguNDc3Yy4yODUuMTM1LjcxOC4yNzMgMS4zMDUuMjczczEuMDItLjEzOCAxLjMwNS0uMjczTDEzIDYuMzI3Wm0tMTAgMGMuMjg1LjEzNS43MTguMjczIDEuMzA1LjI3M3MxLjAyLS4xMzggMS4zMDUtLjI3M0wzIDYuMzI3WiIvPjwvc3ZnPg%3D%3D">
-</a>
-<a href="https://star-history.com/#metatube-community/jellyfin-plugin-metatube&Date">
-<img alt="GitHub Stars" src="https://img.shields.io/github/stars/metatube-community/jellyfin-plugin-metatube?style=flat&logo=github">
-</a>
-<a href="https://github.com/DenzelVincent/jellyfin-plugin-metatube/releases">
-<img alt="Downloads" src="https://img.shields.io/github/downloads/DenzelVincent/jellyfin-plugin-metatube/total?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyBmaWxsPSJ3aGl0ZXNtb2tlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNMi43NSAxNEExLjc1IDEuNzUgMCAwIDEgMSAxMi4yNXYtMi41YS43NS43NSAwIDAgMSAxLjUgMHYyLjVjMCAuMTM4LjExMi4yNS4yNS4yNWgxMC41YS4yNS4yNSAwIDAgMCAuMjUtLjI1di0yLjVhLjc1Ljc1IDAgMCAxIDEuNSAwdjIuNUExLjc1IDEuNzUgMCAwIDEgMTMuMjUgMTRaIi8%2BPHBhdGggZD0iTTcuMjUgNy42ODlWMmEuNzUuNzUgMCAwIDEgMS41IDB2NS42ODlsMS45Ny0xLjk2OWEuNzQ5Ljc0OSAwIDEgMSAxLjA2IDEuMDZsLTMuMjUgMy4yNWEuNzQ5Ljc0OSAwIDAgMS0xLjA2IDBMNC4yMiA2Ljc4YS43NDkuNzQ5IDAgMSAxIDEuMDYtMS4wNmwxLjk3IDEuOTY5WiIvPjwvc3ZnPg%3D%3D">
-</a>
-<a href="https://github.com/DenzelVincent/jellyfin-plugin-metatube/releases">
-<img alt="Releases" src="https://img.shields.io/github/v/release/DenzelVincent/jellyfin-plugin-metatube?include_prereleases&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyBmaWxsPSJ3aGl0ZXNtb2tlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNMSA3Ljc3NVYyLjc1QzEgMS43ODQgMS43ODQgMSAyLjc1IDFoNS4wMjVjLjQ2NCAwIC45MS4xODQgMS4yMzguNTEzbDYuMjUgNi4yNWExLjc1IDEuNzUgMCAwIDEgMCAyLjQ3NGwtNS4wMjYgNS4wMjZhMS43NSAxLjc1IDAgMCAxLTIuNDc0IDBsLTYuMjUtNi4yNUExLjc1MiAxLjc1MiAwIDAgMSAxIDcuNzc1Wm0xLjUgMGMwIC4wNjYuMDI2LjEzLjA3My4xNzdsNi4yNSA2LjI1YS4yNS4yNSAwIDAgMCAuMzU0IDBsNS4wMjUtNS4wMjVhLjI1LjI1IDAgMCAwIDAtLjM1NGwtNi4yNS02LjI1YS4yNS4yNSAwIDAgMC0uMTc3LS4wNzNIMi43NWEuMjUuMjUgMCAwIDAtLjI1LjI1Wk02IDVhMSAxIDAgMSAxIDAgMiAxIDEgMCAwIDEgMC0yWiIvPjwvc3ZnPg%3D%3D">
+<img alt="License" src="https://img.shields.io/github/license/DenzelVincent/jellyfin-plugin-metatube">
 </a>
 </p>
 
-## About
+## 简介
 
-MetaTube Plugin for Jellyfin/Emby.
+Jellyfin/Emby 元数据插件，影片信息由 MetaTube 服务端提供。本仓库是个人分支，基于
+[metatube-community/jellyfin-plugin-metatube](https://github.com/metatube-community/jellyfin-plugin-metatube)
+重建，只保留自用能力，以便持续同步上游改动。
 
-## Features
+## 与社区上游的差异
 
-- Full Metadata: Fetches title, overview, genres, director, actors, and studio.
-- Full Search: Searches for movies and actors across various providers.
-- Trailer Video: Plays trailers online without downloading the full videos.
-- Scheduled Tasks: Organizes genres and updates the plugin automatically.
-- Face Detection: Crops the primary image to keep detected faces centered.
-- Auto Translation: Translates selected metadata into your preferred language.
+- **演员合集**：以 Jellyfin 的演员条目（Person）为身份自动建合集，按演员逐片对齐成员；支持最小影片数、媒体库白名单、「多人共演」（去重 ≥3 人）与「无演员影片」合集。顺序按影片数排序通过合集评分实现。
+- **翻译**：标题、简介、系列、类型四类可分别开关；主引擎为 OpenAI 兼容接口，辅引擎可选百度、谷歌免费或关闭；术语首次翻译后记入插件数据目录的 `metatube-terms.json`。演员名不翻译，优先采用服务端优选的艺名。取消中的请求不会回退到辅引擎。
+- **全中文界面**：配置页、计划任务名称与插件简介均为中文；英文界面下同样以覆盖脚本显示中文。
+- **不包含**：DMM 高清封面、字段级聚合、跨源合并演员身份。
 
-## Platforms
+## 平台
 
-[![Jellyfin](https://img.shields.io/static/v1?color=%2300A4DC&style=for-the-badge&label=Jellyfin&logo=jellyfin&message=12.x)](https://jellyfin.org/)
-[![Emby](https://img.shields.io/static/v1?color=%2352B54B&style=for-the-badge&label=Emby&logo=emby&message=4.9.x)](https://emby.media/)
+| 平台 | 版本 | 产物 |
+| --- | --- | --- |
+| Jellyfin | 12.x | `Jellyfin.MetaTube@v<版本>.zip` |
+| Emby | 4.9.x | `Emby.MetaTube@v<版本>.zip` |
 
-_NOTE: This project only supports stable versions._
+仅支持稳定版。
 
-## Documentation
+## 安装
 
-- [Plugin installation](https://metatube-community.github.io/wiki/plugin-installation/)
-- [Server deployment](https://metatube-community.github.io/wiki/server-deployment/)
-- [File naming rules](https://metatube-community.github.io/wiki/naming-rules/)
-- [Auto translation](https://metatube-community.github.io/wiki/auto-translation/)
-- [Build from source](https://metatube-community.github.io/wiki/build-from-source/)
-- [Metadata providers](https://metatube-community.github.io/wiki/metadata-providers/)
+Jellyfin：控制台 → 插件 → 存储库，添加
 
-Full documentation and examples can be found in the [Wiki](https://metatube-community.github.io/wiki/).
+```text
+https://raw.githubusercontent.com/DenzelVincent/jellyfin-plugin-metatube/dist/manifest.json
+```
 
-## Community
+保存后在插件目录安装 MetaTube，重启 Jellyfin。
 
-Feel free to ask questions in [Discussions](https://github.com/metatube-community/jellyfin-plugin-metatube/discussions).
+Emby：从 [Releases](https://github.com/DenzelVincent/jellyfin-plugin-metatube/releases)
+下载 `Emby.MetaTube@v<版本>.zip`，解压到 Emby 插件目录（`config/plugins/MetaTube_<版本>`），重启 Emby。
 
-## License
+## 服务端
 
-This plugin is released under the [MIT](https://github.com/metatube-community/jellyfin-plugin-metatube/blob/main/LICENSE) License.
+插件需要能访问 MetaTube 服务端。本分支的服务端镜像发布在 GHCR：
 
-## Star History
+```sh
+docker run -d --name metatube -p 8080:8080 -v metatube-data:/data --restart unless-stopped ghcr.io/denzelvincent/metatube-server:latest
+```
 
-[![Star History Chart](https://api.star-history.com/svg?repos=metatube-community/jellyfin-plugin-metatube&type=Date)](https://star-history.com/#metatube-community/jellyfin-plugin-metatube&Date)
+默认数据库为 `/data/metatube.db`（SQLite），容器重建后数据仍在。改用 PostgreSQL 时追加
+`-dsn "postgres://user:pass@host/db"`，并自行准备持久化。仓库内的
+[deploy/compose.yaml](https://github.com/DenzelVincent/metatube-sdk-go/blob/main/deploy/compose.yaml)
+是等价的 Compose 写法。
+
+## 配置要点
+
+- 在插件设置中填写服务端地址。
+- 演员合集：总开关、最小影片数、媒体库白名单、多人共演/无演员影片合集、按影片数排序。
+- 翻译：四类元数据开关；主引擎填写 OpenAI 兼容地址与密钥（密钥留空则跳过翻译）；辅引擎百度需同时填写 id 与 key。
+
+## 构建与测试
+
+```sh
+dotnet build -c Release
+dotnet build -c Release.Emby
+dotnet test Jellyfin.Plugin.MetaTube.Tests/Jellyfin.Plugin.MetaTube.Tests.csproj -c Release
+```
+
+测试工程不在 `jellyfin-plugin-metatube.slnx` 内，构建插件不会连带编译测试。
+
+## 文档
+
+- 本分支重建与能力范围：[docs/2026-12-02-基于社区上游重建改造计划.md](docs/2026-12-02-基于社区上游重建改造计划.md)
+- 通用说明（文件命名、服务端部署、元数据提供者等）沿用社区 Wiki：<https://metatube-community.github.io/wiki/>
+
+本分支非官方发行版，上游相关问题请前往社区仓库反馈。
+
+## 许可
+
+[MIT](LICENSE)。代码源自 metatube-community 上游，保留原许可与版权声明。
