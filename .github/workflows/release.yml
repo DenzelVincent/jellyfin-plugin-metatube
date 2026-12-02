@@ -21,7 +21,7 @@ jobs:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-tags: true
+          fetch-depth: 0
 
       - name: Validate version
         id: version
@@ -55,7 +55,8 @@ jobs:
             const latest = tags.stdout
               .split('\n')
               .map((t) => t.slice(1))
-              .filter((v) => /^\d+\.\d+\.\d+\.\d+$/.test(v))
+              // 本次 tag 已在列表里，比较基准要排除它。
+              .filter((v) => v !== version && /^\d+\.\d+\.\d+\.\d+$/.test(v))
               .sort(compare)
               .at(-1);
             if (latest && compare(version, latest) <= 0) {
