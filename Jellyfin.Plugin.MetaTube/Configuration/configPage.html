@@ -44,6 +44,50 @@
 
                     <div class="checkboxContainer checkboxContainer-withDescription">
                         <label class="emby-checkbox-label">
+                            <input id="chkEnableActorCollections" is="emby-checkbox" name="chkEnableActorCollections" type="checkbox"/>
+                            <span>Enable actor collections</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Create one collection per actor from MetaTube metadata. Maintained by the "同步演员合集" scheduled task. (Jellyfin only)</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="chkEnableMultiActorCollection" is="emby-checkbox" name="chkEnableMultiActorCollection" type="checkbox"/>
+                            <span>Enable multi-actor collection</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Movies with three or more actors go to a single "多人共演" collection and are excluded from individual actor collections. Requires actor collections. (Jellyfin only)</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="chkEnableNoActorCollection" is="emby-checkbox" name="chkEnableNoActorCollection" type="checkbox"/>
+                            <span>Enable no-actor collection</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Collect MetaTube movies that have no actor into a single "无演员影片" collection; you can add other items to it manually. Requires actor collections. (Jellyfin only)</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused">Actor collection libraries:</label>
+                        <div class="fieldDescription">No selection means all libraries. Only movies from selected libraries are added to actor collections; MetaTube movies outside the selection are removed from existing actor collections and the no-actor collection. (Jellyfin only)</div>
+                        <div id="actorCollectionLibraries" style="margin-top: 1em; max-height: 20em; overflow-y: auto;"></div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="txtActorCollectionMinMovieCount">Actor collection minimum movies:</label>
+                        <input id="txtActorCollectionMinMovieCount" is="emby-input" min="1" name="txtActorCollectionMinMovieCount" step="1" type="number"/>
+                        <div class="fieldDescription">Gates creation only: an actor needs at least this many movies to get a new collection, existing collections keep syncing even below the threshold. Set 1 to create one for every actor. Blank falls back to 3. (default: 3)</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="chkEnableCollectionCountRating" is="emby-checkbox" name="chkEnableCollectionCountRating" type="checkbox"/>
+                            <span>Sort collections by movie count</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Writes each collection's live movie count into its own community rating, so the library page's Ratings sort orders collections by count. The stars show the count, not a rating. (default: off)</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
                             <input id="chkEnableDirectors" is="emby-checkbox" name="chkEnableDirectors" type="checkbox"/>
                             <span>Enable directors</span>
                         </label>
@@ -154,29 +198,70 @@
                 <div class="verticalSection">
                     <h2 class="sectionTitle">Translation</h2>
 
-                    <div class="selectContainer">
-                        <label class="selectLabel selectLabelText" for="selectTranslationMode">Translation mode:</label>
-                        <select class="emby-select-withcolor emby-select selectTranslationMode" id="selectTranslationMode" is="emby-select" name="selectTranslationMode">
-                            <option value="Disabled">Disabled</option>
-                            <option value="Title">Title</option>
-                            <option value="Summary">Summary</option>
-                            <option value="Both">Title and Summary</option>
-                        </select>
+                    <div class="fieldDescription">Translate the selected fields to Simplified Chinese. Only selected fields are touched; collections, tags, studios and template variables are built from the translated values. Title and plot are translated on every scrape, while series and genres are cached in the local term dictionary. Actor names are not translated.</div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="chkTranslateTitle" class="translationToggle" is="emby-checkbox" name="chkTranslateTitle" type="checkbox"/>
+                            <span>Translate title</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Movie title shown on the item page.</div>
                     </div>
 
-                    <div class="selectTranslationModeEnabled">
-                        <div class="selectContainer">
-                            <label class="selectLabel selectLabelText" for="selectTranslationEngine">Translation engine:</label>
-                            <select class="emby-select-withcolor emby-select selectTranslationEngine" id="selectTranslationEngine" is="emby-select" name="selectTranslationEngine">
-                                <option value="Baidu">Baidu</option>
-                                <option value="Google">Google</option>
-                                <option value="GoogleFree">Google (Free)</option>
-                                <option value="DeepL">DeepL</option>
-                                <option value="OpenAi">OpenAI</option>
-                            </select>
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="chkTranslateSummary" class="translationToggle" is="emby-checkbox" name="chkTranslateSummary" type="checkbox"/>
+                            <span>Translate summary</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Movie plot shown on the item page.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="chkTranslateSeries" class="translationToggle" is="emby-checkbox" name="chkTranslateSeries" type="checkbox"/>
+                            <span>Translate series names</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Collection names, series tags and the {series} template variable use the translated name.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="chkTranslateGenre" class="translationToggle" is="emby-checkbox" name="chkTranslateGenre" type="checkbox"/>
+                            <span>Translate genres</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Genres shown on the item page.</div>
+                    </div>
+
+                    <div class="translationSettings">
+                        <div class="fieldDescription">Primary engine: an OpenAI-compatible API. Fill the key to enable it; leave it blank to skip the primary engine and use the secondary one directly.</div>
+
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="txtOpenAiApiKey">OpenAI api key:</label>
+                            <input id="txtOpenAiApiKey" is="emby-input" name="txtOpenAiApiKey" type="text"/>
+                            <div class="fieldDescription"></div>
+                        </div>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="txtOpenAiApiUrl">OpenAI api url:</label>
+                            <input id="txtOpenAiApiUrl" is="emby-input" name="txtOpenAiApiUrl" type="text"/>
+                            <div class="fieldDescription">Custom OpenAI-compatible api url, must include the version path (e.g. https://api.openai.com/v1). (optional)</div>
+                        </div>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="txtOpenAiModel">OpenAI model:</label>
+                            <input id="txtOpenAiModel" is="emby-input" name="txtOpenAiModel" type="text"/>
+                            <div class="fieldDescription">Leave blank to auto-pick the first available chat model from /v1/models; a filled value takes precedence. (optional)</div>
                         </div>
 
-                        <div class="selectTranslationEngineBaidu">
+                        <div class="selectContainer">
+                            <label class="selectLabel selectLabelText" for="selectSecondaryTranslationEngine">Secondary engine:</label>
+                            <select class="emby-select-withcolor emby-select selectSecondaryTranslationEngine" id="selectSecondaryTranslationEngine" is="emby-select" name="selectSecondaryTranslationEngine">
+                                <option value="None">None</option>
+                                <option value="Baidu">Baidu</option>
+                                <option value="GoogleFree">Google (Free)</option>
+                            </select>
+                            <div class="fieldDescription">Used when the primary engine fails or is not configured. Choose None to disable fallback.</div>
+                        </div>
+
+                        <div class="selectSecondaryTranslationEngineBaidu">
                             <div class="inputContainer">
                                 <label class="inputLabel inputLabelUnfocused" for="txtBaiduAppId">Baidu app id:</label>
                                 <input id="txtBaiduAppId" is="emby-input" name="txtBaiduAppId" type="text"/>
@@ -189,50 +274,7 @@
                                 <div class="fieldDescription"></div>
                             </div>
                         </div>
-
-                        <div class="selectTranslationEngineGoogle">
-                            <div class="inputContainer">
-                                <label class="inputLabel inputLabelUnfocused" for="txtGoogleApiKey">Google api key:</label>
-                                <input id="txtGoogleApiKey" is="emby-input" name="txtGoogleApiKey" type="text"/>
-                                <div class="fieldDescription"></div>
-                            </div>
-                            <div class="inputContainer">
-                                <label class="inputLabel inputLabelUnfocused" for="txtGoogleApiUrl">Google api url:</label>
-                                <input id="txtGoogleApiUrl" is="emby-input" name="txtGoogleApiUrl" type="text"/>
-                                <div class="fieldDescription">Custom Google translate api url. (optional)</div>
-                            </div>
-                        </div>
-
-                        <div class="selectTranslationEngineDeepL">
-                            <div class="inputContainer">
-                                <label class="inputLabel inputLabelUnfocused" for="txtDeepLApiKey">DeepL api key:</label>
-                                <input id="txtDeepLApiKey" is="emby-input" name="txtDeepLApiKey" type="text"/>
-                                <div class="fieldDescription"></div>
-                            </div>
-                            <div class="inputContainer">
-                                <label class="inputLabel inputLabelUnfocused" for="txtDeepLApiUrl">DeepL api url:</label>
-                                <input id="txtDeepLApiUrl" is="emby-input" name="txtDeepLApiUrl" type="text"/>
-                                <div class="fieldDescription">Custom DeepL-compatible api url. (optional)</div>
-                            </div>
-                        </div>
-
-                        <div class="selectTranslationEngineOpenAi">
-                            <div class="inputContainer">
-                                <label class="inputLabel inputLabelUnfocused" for="txtOpenAiApiKey">OpenAI api key:</label>
-                                <input id="txtOpenAiApiKey" is="emby-input" name="txtOpenAiApiKey" type="text"/>
-                                <div class="fieldDescription"></div>
-                            </div>
-                            <div class="inputContainer">
-                                <label class="inputLabel inputLabelUnfocused" for="txtOpenAiApiUrl">OpenAI api url:</label>
-                                <input id="txtOpenAiApiUrl" is="emby-input" name="txtOpenAiApiUrl" type="text"/>
-                                <div class="fieldDescription">Custom OpenAI-compatible api url. (optional)</div>
-                            </div>
-                            <div class="inputContainer">
-                                <label class="inputLabel inputLabelUnfocused" for="txtOpenAiModel">OpenAI model:</label>
-                                <input id="txtOpenAiModel" is="emby-input" name="txtOpenAiModel" type="text"/>
-                                <div class="fieldDescription">Custom OpenAI-compatible api model. (optional)</div>
-                            </div>
-                        </div>
+                    </div>
                     </div>
                 </div>
 
@@ -295,47 +337,75 @@
             pluginUniqueId: "01cc53ec-c415-4108-bbd4-a684a9801a32"
         };
 
-        $('.selectTranslationMode').on('change', function (_) {
-            if (this.value === "Disabled") {
-                $('.selectTranslationModeEnabled').css('display', 'none');
-            } else {
-                $('.selectTranslationModeEnabled').css('display', 'inherit');
-            }
+        function updateTranslationSettingsVisibility(page) {
+            var enabled = page.querySelector('.translationToggle:checked') !== null;
+            var settings = page.querySelector('.translationSettings');
+            if (settings) settings.style.display = enabled ? '' : 'none';
+        }
+
+        $('.translationToggle').on('change', function (_) {
+            updateTranslationSettingsVisibility($(this).closest('.MetaTubeConfigurationPage')[0]);
         });
 
-        $('.selectTranslationEngine').on('change', function (_) {
-            if (this.value === "Baidu") {
-                $('.selectTranslationEngineBaidu').css('display', 'inherit');
-                $('.selectTranslationEngineGoogle').css('display', 'none');
-                $('.selectTranslationEngineDeepL').css('display', 'none');
-                $('.selectTranslationEngineOpenAi').css('display', 'none');
-            } else if (this.value === "Google") {
-                $('.selectTranslationEngineBaidu').css('display', 'none');
-                $('.selectTranslationEngineGoogle').css('display', 'inherit');
-                $('.selectTranslationEngineDeepL').css('display', 'none');
-                $('.selectTranslationEngineOpenAi').css('display', 'none');
-            } else if (this.value === "GoogleFree") {
-                $('.selectTranslationEngineBaidu').css('display', 'none');
-                $('.selectTranslationEngineGoogle').css('display', 'none');
-                $('.selectTranslationEngineDeepL').css('display', 'none');
-                $('.selectTranslationEngineOpenAi').css('display', 'none');
-            } else if (this.value === "DeepL") {
-                $('.selectTranslationEngineBaidu').css('display', 'none');
-                $('.selectTranslationEngineGoogle').css('display', 'none');
-                $('.selectTranslationEngineDeepL').css('display', 'inherit');
-                $('.selectTranslationEngineOpenAi').css('display', 'none');
-            } else if (this.value === "OpenAi") {
-                $('.selectTranslationEngineBaidu').css('display', 'none');
-                $('.selectTranslationEngineGoogle').css('display', 'none');
-                $('.selectTranslationEngineDeepL').css('display', 'none');
-                $('.selectTranslationEngineOpenAi').css('display', 'inherit');
-            } else {
-                $('.selectTranslationEngineBaidu').css('display', 'none');
-                $('.selectTranslationEngineGoogle').css('display', 'none');
-                $('.selectTranslationEngineDeepL').css('display', 'none');
-                $('.selectTranslationEngineOpenAi').css('display', 'none');
-            }
+        $('.selectSecondaryTranslationEngine').on('change', function (_) {
+            $('.selectSecondaryTranslationEngineBaidu').css('display', this.value === "Baidu" ? 'inherit' : 'none');
         });
+
+        var actorLibrariesLoaded = false;
+
+        function renderActorCollectionLibraries(page, selectedIds) {
+            actorLibrariesLoaded = false;
+            var container = page.querySelector('#actorCollectionLibraries');
+            if (!container) return;
+            container.innerHTML = '';
+
+            var selected = {};
+            (selectedIds || []).forEach(function (id) {
+                selected[String(id).toLowerCase()] = true;
+            });
+
+            ApiClient.getJSON(ApiClient.getUrl('Library/VirtualFolders')).then(function (folders) {
+                (folders || []).forEach(function (folder) {
+                    // 「合集」本身不是内容库，勾选它没有意义。
+                    if (folder.CollectionType === 'boxsets') {
+                        return;
+                    }
+
+                    var row = document.createElement('div');
+                    row.className = 'checkboxContainer';
+
+                    var label = document.createElement('label');
+                    label.className = 'emby-checkbox-label';
+
+                    // 定制内置元素必须在创建时带上 is；事后 setAttribute 不会触发升级。
+                    var input = document.createElement('input', 'emby-checkbox');
+                    input.type = 'checkbox';
+                    input.setAttribute('is', 'emby-checkbox');
+                    input.className = 'actorCollectionLibrary';
+                    input.setAttribute('data-id', folder.ItemId);
+                    input.checked = !!selected[String(folder.ItemId).toLowerCase()];
+
+                    var span = document.createElement('span');
+                    span.textContent = folder.Name;
+
+                    label.appendChild(input);
+                    label.appendChild(span);
+                    row.appendChild(label);
+                    container.appendChild(row);
+                });
+                actorLibrariesLoaded = true;
+            }).catch(function (error) {
+                if (window.console) {
+                    console.error('Failed to load actor collection libraries', error);
+                }
+                // 加载失败不能当成「一个库都没选」：submit 按这个标记决定是否改配置。
+                var message = document.createElement('div');
+                message.className = 'fieldDescription';
+                message.textContent = (window.MetaTubeZhCN && window.MetaTubeZhCN['Failed to load libraries; the current selection is kept.'])
+                    || 'Failed to load libraries; the current selection is kept.';
+                container.appendChild(message);
+            });
+        }
 
         $('.MetaTubeConfigurationPage').on('pageshow', function () {
             Dashboard.showLoadingMsg();
@@ -344,6 +414,12 @@
                 $('#txtServer', page).val(config.Server).change();
                 $('#txtToken', page).val(config.Token).change();
                 page.querySelector('#chkEnableCollections').checked = config.EnableCollections;
+                page.querySelector('#chkEnableActorCollections').checked = config.EnableActorCollections;
+                page.querySelector('#chkEnableMultiActorCollection').checked = config.EnableMultiActorCollection;
+                page.querySelector('#chkEnableNoActorCollection').checked = config.EnableNoActorCollection;
+                renderActorCollectionLibraries(page, config.ActorCollectionLibraryIds || []);
+                $('#txtActorCollectionMinMovieCount', page).val(config.ActorCollectionMinMovieCount).change();
+                page.querySelector('#chkEnableCollectionCountRating').checked = config.EnableCollectionCountRating;
                 page.querySelector('#chkEnableDirectors').checked = config.EnableDirectors;
                 page.querySelector('#chkEnableRatings').checked = config.EnableRatings;
                 page.querySelector('#chkEnableTrailers').checked = config.EnableTrailers;
@@ -357,14 +433,14 @@
                 page.querySelector('#chkEnableTemplate').checked = config.EnableTemplate;
                 $('#txtNameTemplate', page).val(config.NameTemplate).change();
                 $('#txtTaglineTemplate', page).val(config.TaglineTemplate).change();
-                $('#selectTranslationMode', page).val(config.TranslationMode).change();
-                $('#selectTranslationEngine', page).val(config.TranslationEngine).change();
+                page.querySelector('#chkTranslateTitle').checked = config.TranslateTitle;
+                page.querySelector('#chkTranslateSummary').checked = config.TranslateSummary;
+                page.querySelector('#chkTranslateSeries').checked = config.TranslateSeries;
+                page.querySelector('#chkTranslateGenre').checked = config.TranslateGenre;
+                updateTranslationSettingsVisibility(page);
+                $('#selectSecondaryTranslationEngine', page).val(config.SecondaryTranslationEngine).change();
                 $('#txtBaiduAppId', page).val(config.BaiduAppId).change();
                 $('#txtBaiduAppKey', page).val(config.BaiduAppKey).change();
-                $('#txtGoogleApiKey', page).val(config.GoogleApiKey).change();
-                $('#txtGoogleApiUrl', page).val(config.GoogleApiUrl).change();
-                $('#txtDeepLApiKey', page).val(config.DeepLApiKey).change();
-                $('#txtDeepLApiUrl', page).val(config.DeepLApiUrl).change();
                 $('#txtOpenAiApiKey', page).val(config.OpenAiApiKey).change();
                 $('#txtOpenAiApiUrl', page).val(config.OpenAiApiUrl).change();
                 $('#txtOpenAiModel', page).val(config.OpenAiModel).change();
@@ -385,6 +461,19 @@
                 config.Server = $('#txtServer', form).val();
                 config.Token = $('#txtToken', form).val();
                 config.EnableCollections = $('#chkEnableCollections', form).prop('checked');
+                config.EnableActorCollections = $('#chkEnableActorCollections', form).prop('checked');
+                config.EnableMultiActorCollection = $('#chkEnableMultiActorCollection', form).prop('checked');
+                config.EnableNoActorCollection = $('#chkEnableNoActorCollection', form).prop('checked');
+                if (actorLibrariesLoaded) {
+                    config.ActorCollectionLibraryIds = Array.prototype.map.call(
+                        form.querySelectorAll('.actorCollectionLibrary:checked'),
+                        function (input) {
+                            return input.getAttribute('data-id');
+                        });
+                }
+                var actorMin = parseInt($('#txtActorCollectionMinMovieCount', form).val(), 10);
+                config.ActorCollectionMinMovieCount = isNaN(actorMin) ? 3 : Math.max(1, actorMin);
+                config.EnableCollectionCountRating = $('#chkEnableCollectionCountRating', form).prop('checked');
                 config.EnableDirectors = $('#chkEnableDirectors', form).prop('checked');
                 config.EnableRatings = $('#chkEnableRatings', form).prop('checked');
                 config.EnableTrailers = $('#chkEnableTrailers', form).prop('checked');
@@ -398,14 +487,13 @@
                 config.EnableTemplate = $('#chkEnableTemplate', form).prop('checked');
                 config.NameTemplate = $('#txtNameTemplate', form).val();
                 config.TaglineTemplate = $('#txtTaglineTemplate', form).val();
-                config.TranslationMode = $('#selectTranslationMode', form).val();
-                config.TranslationEngine = $('#selectTranslationEngine', form).val();
+                config.TranslateTitle = $('#chkTranslateTitle', form).prop('checked');
+                config.TranslateSummary = $('#chkTranslateSummary', form).prop('checked');
+                config.TranslateSeries = $('#chkTranslateSeries', form).prop('checked');
+                config.TranslateGenre = $('#chkTranslateGenre', form).prop('checked');
+                config.SecondaryTranslationEngine = $('#selectSecondaryTranslationEngine', form).val();
                 config.BaiduAppId = $('#txtBaiduAppId', form).val();
                 config.BaiduAppKey = $('#txtBaiduAppKey', form).val();
-                config.GoogleApiKey = $('#txtGoogleApiKey', form).val();
-                config.GoogleApiUrl = $('#txtGoogleApiUrl', form).val();
-                config.DeepLApiKey = $('#txtDeepLApiKey', form).val();
-                config.DeepLApiUrl = $('#txtDeepLApiUrl', form).val();
                 config.OpenAiApiKey = $('#txtOpenAiApiKey', form).val();
                 config.OpenAiApiUrl = $('#txtOpenAiApiUrl', form).val();
                 config.OpenAiModel = $('#txtOpenAiModel', form).val();
@@ -420,6 +508,132 @@
             // Disable default form submission
             return false;
         });
+    </script>
+    <script type="text/javascript">
+        /**
+         * 简体中文本地化：浏览器语言为 zh-* 时自动生效，缺省保持英文。
+         * 仅替换文本节点，不影响 option/input 的 value，配置读写逻辑不受影响。
+         */
+        (function () {
+            var lang = (navigator.language || navigator.userLanguage || "").toLowerCase();
+            if (lang.indexOf("zh") !== 0) {
+                return;
+            }
+
+            var zhCN = {
+                "MetaTube Plugin for Jellyfin/Emby.": "MetaTube 插件（适用于 Jellyfin / Emby）。",
+                "Learn more": "了解更多",
+                "General": "通用",
+                "Server:": "服务器地址：",
+                "Full url of the MetaTube Server, HTTPS protocol is recommended.": "MetaTube 服务端的完整地址，建议使用 HTTPS 协议。",
+                "Token:": "访问令牌：",
+                "Access token for the MetaTube Server, or blank if no token is set by the backend.": "MetaTube 服务端的访问令牌；若后端未设置令牌则留空。",
+                "Enable collections": "启用合集",
+                "Automatically create collections by series.": "按系列自动创建合集。",
+                "Enable actor collections": "启用演员合集",
+                "Create one collection per actor from MetaTube metadata. Maintained by the \"同步演员合集\" scheduled task. (Jellyfin only)": "按 MetaTube 元数据里的演员，每位演员建一个合集。由「同步演员合集」计划任务维护。（仅 Jellyfin）",
+                "Enable multi-actor collection": "启用多人共演合集",
+                "Movies with three or more actors go to a single \"多人共演\" collection and are excluded from individual actor collections. Requires actor collections. (Jellyfin only)": "演员数达到 3 位的影片统一归入「多人共演」合集，不再加入普通演员合集。需要先启用演员合集。（仅 Jellyfin）",
+                "Enable no-actor collection": "启用无演员影片合集",
+                "Collect MetaTube movies that have no actor into a single \"无演员影片\" collection; you can add other items to it manually. Requires actor collections. (Jellyfin only)": "把演职表里没有演员的 MetaTube 影片归入「无演员影片」合集；你也可以手动往里加其它条目。需要先启用演员合集。（仅 Jellyfin）",
+                "Actor collection libraries:": "演员合集媒体库：",
+                "No selection means all libraries. Only movies from selected libraries are added to actor collections; MetaTube movies outside the selection are removed from existing actor collections and the no-actor collection. (Jellyfin only)": "不勾选表示全部媒体库。只把勾选媒体库中的影片收进演员合集；范围外的 MetaTube 影片会从已有演员合集和「无演员影片」合集中移除。（仅 Jellyfin）",
+                "Failed to load libraries; the current selection is kept.": "媒体库列表加载失败；保存时会保留现有选择。",
+                "Actor collection minimum movies:": "演员合集最小影片数：",
+                "Gates creation only: an actor needs at least this many movies to get a new collection, existing collections keep syncing even below the threshold. Set 1 to create one for every actor. Blank falls back to 3. (default: 3)": "只门控新建：演员至少要有这么多部影片才会新建合集；已存在的合集即使跌破也继续对齐成员。设为 1 即每位演员都建；留空按默认 3 处理。（默认：3）",
+                "Sort collections by movie count": "按片数排序合集",
+                "Writes each collection's live movie count into its own community rating, so the library page's Ratings sort orders collections by count. The stars show the count, not a rating. (default: off)": "把每个合集内存活的影片数写进该合集自己的公众评分，于是库页排序选「公众评分」就是按片数排；星星位置显示的数字是片数，不是评分。（默认关闭）",
+                "Enable directors": "启用导演信息",
+                "Add directors to corresponding video metadata.": "为对应影片的元数据添加导演信息。",
+                "Enable ratings": "启用评分",
+                "Display community ratings from the original website.": "显示来源网站的社区评分。",
+                "Enable trailers": "启用预告片",
+                "Generate online video trailers in strm format.": "生成 strm 格式的在线预告片。",
+                "Enable real actor names": "启用真实演员名",
+                "Search and replace with real actor names from AVBASE.": "使用 AVBASE 中的真实演员名进行搜索与替换。",
+                "Badge": "角标",
+                "Enable badges": "启用角标",
+                "Add Chinese subtitle badges to primary images.": "在主图上添加中文字幕角标。",
+                "Badge url:": "角标图片地址：",
+                "Custom badge url, PNG format is recommended. (default: zimu.png)": "自定义角标图片地址，建议使用 PNG 格式。（默认：zimu.png）",
+                "Image": "图像",
+                "Primary image ratio:": "主图比例：",
+                "Aspect ratio for primary images, set a negative value to use the default.": "主图的宽高比，设为负值则使用默认值。",
+                "Default image quality:": "默认图片质量：",
+                "Default compression quality for JPEG images, set between 0 and 100. (default: 90)": "JPEG 图片的默认压缩质量，取值范围 0~100。（默认：90）",
+                "Provider": "数据源",
+                "Enable movie provider filter": "启用影片源过滤",
+                "Filter and reorder search results from movie providers.": "过滤并排序来自各影片源的搜索结果。",
+                "Movie provider filter:": "影片源过滤：",
+                "Provider names are case-insensitive, with decreasing precedence from left to right, separated by commas.": "源名称不区分大小写，越靠左优先级越高，多个源用英文逗号分隔。",
+                "Template": "模板",
+                "Enable template": "启用模板",
+                "Predefined template variables can be found": "预置模板变量的说明见",
+                "here": "此处",
+                "Name template:": "名称模板：",
+                "Tagline template:": "标语模板：",
+                "Translation": "翻译",
+                "Translate the selected fields to Simplified Chinese. Only selected fields are touched; collections, tags, studios and template variables are built from the translated values. Title and plot are translated on every scrape, while series and genres are cached in the local term dictionary. Actor names are not translated.": "把勾选的字段翻译成简体中文。只处理勾选项；合集、标签、Studio 与模板变量都用译文生成。标题与简介每次刮削都重新翻译，系列、类别译一次后存入本地术语字典复用。演员名不翻译。",
+                "Translate title": "翻译标题",
+                "Movie title shown on the item page.": "影片条目页显示的标题。",
+                "Translate summary": "翻译简介",
+                "Movie plot shown on the item page.": "影片条目页显示的简介。",
+                "Translate series names": "翻译系列名",
+                "Collection names, series tags and the {series} template variable use the translated name.": "合集名、系列标签与 {series} 模板变量使用译文。",
+                "Translate genres": "翻译类别",
+                "Genres shown on the item page.": "影片条目页显示的类别。",
+                "Primary engine: an OpenAI-compatible API. Fill the key to enable it; leave it blank to skip the primary engine and use the secondary one directly.": "主引擎：兼容 OpenAI 的接口。填写密钥即启用；留空则跳过主引擎，直接用辅引擎。",
+                "OpenAI api key:": "OpenAI API Key：",
+                "OpenAI api url:": "OpenAI API 地址：",
+                "Custom OpenAI-compatible api url, must include the version path (e.g. https://api.openai.com/v1). (optional)": "兼容 OpenAI 的自定义 API 地址，需包含版本路径（例如 https://api.openai.com/v1）。（可选）",
+                "OpenAI model:": "OpenAI 模型：",
+                "Leave blank to auto-pick the first available chat model from /v1/models; a filled value takes precedence. (optional)": "留空时自动从 /v1/models 中选取首个可用对话模型；填写后优先使用填写的模型。（可选）",
+                "Secondary engine:": "辅翻译引擎：",
+                "Used when the primary engine fails or is not configured. Choose None to disable fallback.": "主引擎失败或未配置时回退到这里；选「无」则不回退。",
+                "None": "无",
+                "Baidu": "百度",
+                "Google (Free)": "谷歌（免费）",
+                "Baidu app id:": "百度 App ID：",
+                "Baidu app key:": "百度 App Key：",
+                "Substitution": "替换",
+                "Enable title substitution": "启用标题替换",
+                "Title substitution table:": "标题替换表：",
+                "One record per line, separated by equal signs. Leave the target substring blank to delete the source substring.": "每行一条，用等号分隔；目标留空表示删除源子串。",
+                "Enable actor substitution": "启用演员名替换",
+                "Actor substitution table:": "演员名替换表：",
+                "One record per line, separated by equal signs. Leave the target actor blank to delete the source actor.": "每行一条，用等号分隔；目标留空表示删除源演员。",
+                "Enable genre substitution": "启用类别替换",
+                "Genre substitution table:": "类别替换表：",
+                "One record per line, separated by equal signs. Leave the target genre blank to delete the source genre.": "每行一条，用等号分隔；目标留空表示删除源类别。",
+                "Save": "保存"
+            };
+
+            // 动态节点（媒体库加载失败提示）拿不到首次扫描的翻译，这里留一份给页面脚本用。
+            window.MetaTubeZhCN = zhCN;
+
+            function localize() {
+                document.documentElement.lang = "zh-CN";
+                var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+                var nodes = [], node;
+                while ((node = walker.nextNode())) {
+                    nodes.push(node);
+                }
+                nodes.forEach(function (textNode) {
+                    var parent = textNode.parentNode;
+                    if (!parent || /^(SCRIPT|STYLE)$/.test(parent.nodeName)) {
+                        return;
+                    }
+                    var raw = textNode.nodeValue;
+                    var key = raw.trim();
+                    if (!key || !Object.prototype.hasOwnProperty.call(zhCN, key)) {
+                        return;
+                    }
+                    textNode.nodeValue = raw.replace(key, zhCN[key]);
+                });
+            }
+
+            localize();
+        })();
     </script>
 </div>
 </body>

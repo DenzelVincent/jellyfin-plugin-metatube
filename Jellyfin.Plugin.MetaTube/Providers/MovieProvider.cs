@@ -83,8 +83,7 @@ public partial class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie
             m.Genres = Configuration.GetGenreSubstitutionTable().Substitute(m.Genres).ToArray();
 
         // Translate movie info.
-        if (Configuration.TranslationMode != TranslationMode.Disabled)
-            await TranslateMovieInfo(m, info.MetadataLanguage, cancellationToken);
+        await TranslateMovieInfo(m, info.MetadataLanguage, cancellationToken);
 
         // Distinct and clean blank list
         m.Genres = m.Genres?.Where(x => !string.IsNullOrWhiteSpace(x)).Distinct().ToArray() ?? Array.Empty<string>();
@@ -355,10 +354,13 @@ public partial class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie
 
     private async Task TranslateMovieInfo(Metadata.MovieInfo m, string language, CancellationToken cancellationToken)
     {
+        if (!TranslationService.IsEnabled)
+            return;
+
         try
         {
             Logger.Info("Translate movie info language: {0} => {1}", m.Number, language);
-            await TranslationHelper.TranslateAsync(m, language, cancellationToken);
+            await TranslationService.TranslateAsync(m, language, cancellationToken, message => Logger.Info(message));
         }
         catch (Exception e) when (!cancellationToken.IsCancellationRequested)
         {

@@ -36,7 +36,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 
     public override string Name => ProviderName;
 
-    public override string Description => "MetaTube Plugin for Jellyfin/Emby";
+    public override string Description => "MetaTube 插件（Jellyfin / Emby）：为影片刮削元数据、演员与封面，并维护演员合集。";
 
     public override Guid Id => Guid.Parse("01cc53ec-c415-4108-bbd4-a684a9801a32");
 

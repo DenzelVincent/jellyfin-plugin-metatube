@@ -37,9 +37,9 @@ public partial class OrganizeMetadataTask : IScheduledTask
 
     public string Key => $"{Plugin.ProviderName}OrganizeMetadata";
 
-    public string Name => "Organize Metadata";
+    public string Name => "整理元数据";
 
-    public string Description => $"Organizes video metadata provided by {Plugin.ProviderName} in library.";
+    public string Description => $"用 {Plugin.ProviderName} 整理媒体库中的影片元数据。";
 
     public string Category => Plugin.ProviderName;
 

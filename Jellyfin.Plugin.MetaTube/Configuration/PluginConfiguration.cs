@@ -67,7 +67,7 @@ public class PluginConfiguration : BasePluginConfiguration
     [DisplayName("Enable real actor names")]
     [Description("Search and replace with real actor names from AVBASE.")]
 #endif
-    public bool EnableRealActorNames { get; set; } = false;
+    public bool EnableRealActorNames { get; set; } = true;
 
 #if __EMBY__
     [DisplayName("Enable badges")]
@@ -279,4 +279,31 @@ public class PluginConfiguration : BasePluginConfiguration
     }
 
     private SubstitutionTable _genreSubstitutionTable = new();
+
+    // 演员合集（仅 Jellyfin）：按 Person 实体分组，identity 写成合集 pid 的 person:<guid>。
+    public bool EnableActorCollections { get; set; } = false;
+
+    public bool EnableMultiActorCollection { get; set; } = true;
+
+    public bool EnableNoActorCollection { get; set; } = true;
+
+    public int ActorCollectionMinMovieCount { get; set; } = 3;
+
+    // 空数组表示不限制媒体库；非空时只处理所选库内的影片。
+    public string[] ActorCollectionLibraryIds { get; set; } = Array.Empty<string>();
+
+    // 把合集存活成员数写进 CommunityRating，借「公众评分」排序获得按片数排序。
+    public bool EnableCollectionCountRating { get; set; } = false;
+
+    // 翻译开关：四项独立；演员名永不翻译。
+    public bool TranslateTitle { get; set; } = true;
+
+    public bool TranslateSummary { get; set; } = true;
+
+    public bool TranslateSeries { get; set; } = false;
+
+    public bool TranslateGenre { get; set; } = false;
+
+    // 主引擎固定 OpenAI 兼容接口（复用 OpenAiApiKey/Url/Model），这里是失败回退的辅引擎。
+    public SecondaryTranslationEngine SecondaryTranslationEngine { get; set; } = SecondaryTranslationEngine.None;
 }

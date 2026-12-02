@@ -47,9 +47,9 @@ public class GenerateTrailersTask : IScheduledTask
 
     public string Key => $"{Plugin.ProviderName}GenerateTrailers";
 
-    public string Name => "Generate Trailers";
+    public string Name => "生成预告片";
 
-    public string Description => $"Generates video trailers provided by {Plugin.ProviderName} in library.";
+    public string Description => $"为媒体库中的影片生成 {Plugin.ProviderName} 提供的在线预告片。";
 
     public string Category => Plugin.ProviderName;
 
