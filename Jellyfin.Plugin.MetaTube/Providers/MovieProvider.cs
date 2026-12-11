@@ -66,8 +66,9 @@ public partial class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie
 
         var m = await ApiClient.GetMovieInfoAsync(pid.Provider, pid.Id, cancellationToken);
 
-        // Preserve original title.
+        // Preserve original text in case the translation engine returns an empty result.
         var originalTitle = m.Title;
+        var originalSummary = m.Summary;
 
         // Convert to real actor names.
         if (Configuration.EnableRealActorNames)
@@ -86,7 +87,18 @@ public partial class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie
             m.Genres = Configuration.GetGenreSubstitutionTable().Substitute(m.Genres).ToArray();
 
         // Translate movie info.
-        await TranslateMovieInfo(m, info.MetadataLanguage, cancellationToken);
+        if (Configuration.TranslationMode != TranslationMode.Disabled)
+            await TranslateMovieInfo(m, info.MetadataLanguage, cancellationToken);
+
+        // A blank translation must not erase the title or summary.
+        if (string.IsNullOrWhiteSpace(m.Title))
+        {
+            Logger.Warn("Translation returned an empty title, keep original: {0}", m.Number);
+            m.Title = originalTitle;
+        }
+
+        if (string.IsNullOrWhiteSpace(m.Summary))
+            m.Summary = originalSummary;
 
         // Distinct and clean blank list
         m.Genres = m.Genres?.Where(x => !string.IsNullOrWhiteSpace(x)).Distinct().ToArray() ?? Array.Empty<string>();
@@ -376,13 +388,10 @@ public partial class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie
 
     private async Task TranslateMovieInfo(Metadata.MovieInfo m, string language, CancellationToken cancellationToken)
     {
-        if (!TranslationService.IsEnabled)
-            return;
-
         try
         {
             Logger.Info("Translate movie info language: {0} => {1}", m.Number, language);
-            await TranslationService.TranslateAsync(m, language, cancellationToken, message => Logger.Info(message));
+            await TranslationHelper.TranslateAsync(m, language, cancellationToken);
         }
         catch (Exception e) when (!cancellationToken.IsCancellationRequested)
         {
@@ -397,7 +406,7 @@ public partial class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie
 
         var sb = parameters.Where(kvp => template.Contains(kvp.Key))
             .Aggregate(new StringBuilder(template),
-                (sb, kvp) => sb.Replace(kvp.Key, kvp.Value));
+                (sb, kvp) => sb.Replace(kvp.Key, kvp.Value ?? string.Empty));
 
         return sb.ToString().Trim();
     }

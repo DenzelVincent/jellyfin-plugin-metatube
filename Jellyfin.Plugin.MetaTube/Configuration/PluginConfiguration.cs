@@ -209,15 +209,6 @@ public class PluginConfiguration : BasePluginConfiguration
     public string OpenAiModel { get; set; } = string.Empty;
 
 #if __EMBY__
-    [DisplayName("OpenAI request interval")]
-    [Description(
-        "Minimum interval in milliseconds between requests to the primary engine. Requests are always sent one at a time; raise this for a local or rate-limited endpoint. (default: 1000)")]
-    [MinValue(0)]
-    [VisibleCondition(nameof(TranslationEngine), ValueCondition.IsEqual, TranslationEngine.OpenAi)]
-#endif
-    public int OpenAiRequestIntervalMs { get; set; } = 1000;
-
-#if __EMBY__
     [DisplayName("Enable title substitution")]
 #endif
     public bool EnableTitleSubstitution { get; set; } = false;
@@ -303,16 +294,4 @@ public class PluginConfiguration : BasePluginConfiguration
 
     // 把合集存活成员数写进 CommunityRating，借「公众评分」排序获得按片数排序。
     public bool EnableCollectionCountRating { get; set; } = false;
-
-    // 翻译开关：四项独立；演员名永不翻译。
-    public bool TranslateTitle { get; set; } = true;
-
-    public bool TranslateSummary { get; set; } = true;
-
-    public bool TranslateSeries { get; set; } = false;
-
-    public bool TranslateGenre { get; set; } = false;
-
-    // 主引擎固定 OpenAI 兼容接口（复用 OpenAiApiKey/Url/Model），这里是失败回退的辅引擎。
-    public SecondaryTranslationEngine SecondaryTranslationEngine { get; set; } = SecondaryTranslationEngine.None;
 }
