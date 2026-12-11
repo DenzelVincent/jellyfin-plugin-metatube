@@ -87,7 +87,7 @@ internal sealed class TermStore : ITermStore
 
     private static string GetPath()
     {
-        var dataFolder = Plugin.Instance?.DataFolderPath;
+        var dataFolder = Plugin.Instance?.PluginDataPath;
         if (string.IsNullOrWhiteSpace(dataFolder))
             throw new InvalidOperationException("Plugin data folder is unavailable");
         return Path.Combine(dataFolder, FileName);

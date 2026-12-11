@@ -20,14 +20,23 @@ public class Plugin : BasePluginSimpleUI<PluginConfiguration>, IHasThumbImage
     {
         Instance = this;
     }
+
+    public string PluginDataPath => DataFolderPath;
 #else
 public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 {
+    private readonly IApplicationPaths _applicationPaths;
+
     public Plugin(IApplicationPaths applicationPaths, IXmlSerializer xmlSerializer) : base(applicationPaths,
         xmlSerializer)
     {
+        _applicationPaths = applicationPaths;
         Instance = this;
     }
+
+    // Jellyfin points DataFolderPath at plugins/<assembly name> and enumerates that
+    // directory as a plugin, so plugin data must not live there.
+    public string PluginDataPath => Path.Combine(_applicationPaths.DataPath, ProviderName);
 #endif
 
     public const string ProviderName = "MetaTube";
