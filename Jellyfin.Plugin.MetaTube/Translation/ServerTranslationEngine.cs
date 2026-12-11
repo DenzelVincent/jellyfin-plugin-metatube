@@ -100,7 +100,8 @@ internal sealed class ServerTranslationEngine : ITranslationEngine
                 nv.Add(new NameValueCollection());
                 break;
             case Engine.OpenAi:
-                millisecondsDelay = 1000;
+                // Local or shared endpoints often have strict rate limits; the interval is configurable.
+                millisecondsDelay = Math.Max(Configuration.OpenAiRequestIntervalMs, 0);
                 var model = await OpenAiHelper.ResolveModelAsync(cancellationToken).ConfigureAwait(false);
                 nv.Add(new NameValueCollection
                 {

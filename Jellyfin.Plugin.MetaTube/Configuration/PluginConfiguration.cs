@@ -65,9 +65,9 @@ public class PluginConfiguration : BasePluginConfiguration
 
 #if __EMBY__
     [DisplayName("Enable real actor names")]
-    [Description("Search and replace with real actor names from AVBASE.")]
+    [Description("Search and replace with real actor names from AVBASE. Requires a server built with the AVBASE provider.")]
 #endif
-    public bool EnableRealActorNames { get; set; } = true;
+    public bool EnableRealActorNames { get; set; } = false;
 
 #if __EMBY__
     [DisplayName("Enable badges")]
@@ -207,6 +207,15 @@ public class PluginConfiguration : BasePluginConfiguration
     [VisibleCondition(nameof(TranslationEngine), ValueCondition.IsEqual, TranslationEngine.OpenAi)]
 #endif
     public string OpenAiModel { get; set; } = string.Empty;
+
+#if __EMBY__
+    [DisplayName("OpenAI request interval")]
+    [Description(
+        "Minimum interval in milliseconds between requests to the primary engine. Requests are always sent one at a time; raise this for a local or rate-limited endpoint. (default: 1000)")]
+    [MinValue(0)]
+    [VisibleCondition(nameof(TranslationEngine), ValueCondition.IsEqual, TranslationEngine.OpenAi)]
+#endif
+    public int OpenAiRequestIntervalMs { get; set; } = 1000;
 
 #if __EMBY__
     [DisplayName("Enable title substitution")]

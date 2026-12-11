@@ -115,7 +115,7 @@
                             <input id="chkEnableRealActorNames" is="emby-checkbox" name="chkEnableRealActorNames" type="checkbox"/>
                             <span>Enable real actor names</span>
                         </label>
-                        <div class="fieldDescription checkboxFieldDescription">Search and replace with real actor names from AVBASE.</div>
+                        <div class="fieldDescription checkboxFieldDescription">Search and replace with real actor names from AVBASE. Requires a server built with the AVBASE provider.</div>
                     </div>
                 </div>
 
@@ -249,6 +249,11 @@
                             <label class="inputLabel inputLabelUnfocused" for="txtOpenAiModel">OpenAI model:</label>
                             <input id="txtOpenAiModel" is="emby-input" name="txtOpenAiModel" type="text"/>
                             <div class="fieldDescription">Leave blank to auto-pick the first available chat model from /v1/models; a filled value takes precedence. (optional)</div>
+                        </div>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="txtOpenAiRequestIntervalMs">OpenAI request interval (ms):</label>
+                            <input id="txtOpenAiRequestIntervalMs" is="emby-input" min="0" name="txtOpenAiRequestIntervalMs" step="100" type="number"/>
+                            <div class="fieldDescription">Minimum interval between requests to the primary engine, in milliseconds. Requests are always sent one at a time; raise this for a local or rate-limited endpoint. Blank falls back to 1000. (default: 1000)</div>
                         </div>
 
                         <div class="selectContainer">
@@ -443,6 +448,7 @@
                 $('#txtOpenAiApiKey', page).val(config.OpenAiApiKey).change();
                 $('#txtOpenAiApiUrl', page).val(config.OpenAiApiUrl).change();
                 $('#txtOpenAiModel', page).val(config.OpenAiModel).change();
+                $('#txtOpenAiRequestIntervalMs', page).val(config.OpenAiRequestIntervalMs).change();
                 page.querySelector('#chkEnableTitleSubstitution').checked = config.EnableTitleSubstitution;
                 $('#txtTitleRawSubstitutionTable', page).val(config.TitleRawSubstitutionTable).change();
                 page.querySelector('#chkEnableActorSubstitution').checked = config.EnableActorSubstitution;
@@ -496,6 +502,8 @@
                 config.OpenAiApiKey = $('#txtOpenAiApiKey', form).val();
                 config.OpenAiApiUrl = $('#txtOpenAiApiUrl', form).val();
                 config.OpenAiModel = $('#txtOpenAiModel', form).val();
+                var openAiInterval = parseInt($('#txtOpenAiRequestIntervalMs', form).val(), 10);
+                config.OpenAiRequestIntervalMs = isNaN(openAiInterval) ? 1000 : Math.max(0, openAiInterval);
                 config.EnableTitleSubstitution = $('#chkEnableTitleSubstitution', form).prop('checked');
                 config.TitleRawSubstitutionTable = $('#txtTitleRawSubstitutionTable', form).val();
                 config.EnableActorSubstitution = $('#chkEnableActorSubstitution', form).prop('checked');
@@ -549,7 +557,7 @@
                 "Enable trailers": "启用预告片",
                 "Generate online video trailers in strm format.": "生成 strm 格式的在线预告片。",
                 "Enable real actor names": "启用真实演员名",
-                "Search and replace with real actor names from AVBASE.": "使用 AVBASE 中的真实演员名进行搜索与替换。",
+                "Search and replace with real actor names from AVBASE. Requires a server built with the AVBASE provider.": "使用 AVBASE 中的真实演员名进行搜索与替换。需要服务端以 experimental 构建（含 AVBASE provider）。",
                 "Badge": "角标",
                 "Enable badges": "启用角标",
                 "Add Chinese subtitle badges to primary images.": "在主图上添加中文字幕角标。",
@@ -587,6 +595,8 @@
                 "Custom OpenAI-compatible api url, must include the version path (e.g. https://api.openai.com/v1). (optional)": "兼容 OpenAI 的自定义 API 地址，需包含版本路径（例如 https://api.openai.com/v1）。（可选）",
                 "OpenAI model:": "OpenAI 模型：",
                 "Leave blank to auto-pick the first available chat model from /v1/models; a filled value takes precedence. (optional)": "留空时自动从 /v1/models 中选取首个可用对话模型；填写后优先使用填写的模型。（可选）",
+                "OpenAI request interval (ms):": "OpenAI 请求间隔（毫秒）：",
+                "Minimum interval between requests to the primary engine, in milliseconds. Requests are always sent one at a time; raise this for a local or rate-limited endpoint. Blank falls back to 1000. (default: 1000)": "请求主引擎的最小间隔，单位毫秒。请求始终逐条发送；本地部署或被限流的接口请调大。留空按默认 1000 处理。（默认：1000）",
                 "Secondary engine:": "辅翻译引擎：",
                 "Used when the primary engine fails or is not configured. Choose None to disable fallback.": "主引擎失败或未配置时回退到这里；选「无」则不回退。",
                 "None": "无",

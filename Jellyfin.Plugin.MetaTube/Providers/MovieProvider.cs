@@ -34,6 +34,9 @@ public partial class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie
 
     private static readonly string[] AvBaseSupportedProviderNames = { "DUGA", "FANZA", "Getchu", "MGS" };
 
+    // 0 = unknown/available, 1 = AVBASE provider missing on the server (checked once per session).
+    private static int _avBaseUnavailable;
+
     [GeneratedRegex(@"[\s\[\]\(\)【】（）]")]
     private static partial Regex TitleNoiseRegex();
 
@@ -294,6 +297,7 @@ public partial class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie
     private async Task ConvertToRealActorNames(MovieSearchResult m, CancellationToken cancellationToken)
     {
         if (!AvBaseSupportedProviderNames.Contains(m.Provider, StringComparer.OrdinalIgnoreCase)) return;
+        if (Volatile.Read(ref _avBaseUnavailable) != 0) return;
 
         try
         {
@@ -323,8 +327,26 @@ public partial class MovieProvider : BaseProvider, IRemoteMetadataProvider<Movie
         }
         catch (Exception e) when (!cancellationToken.IsCancellationRequested)
         {
-            Logger.Error("Convert to real actor names error: {0} ({1})", m.Number, e.Message);
+            if (IsProviderMissing(e))
+            {
+                // The server image may not include the experimental AVBASE provider; warn once and stop calling it.
+                if (Interlocked.CompareExchange(ref _avBaseUnavailable, 1, 0) == 0)
+                {
+                    Logger.Warn(
+                        "AVBASE provider is not available on the server; real actor name conversion disabled for this session. " +
+                        "Rebuild the server with the experimental providers or turn off the option. ({0})", e.Message);
+                }
+            }
+            else
+            {
+                Logger.Error("Convert to real actor names error: {0} ({1})", m.Number, e.Message);
+            }
         }
+    }
+
+    private static bool IsProviderMissing(Exception e)
+    {
+        return e.Message.Contains("provider not found", StringComparison.OrdinalIgnoreCase);
     }
 
     private static double CalculateTitleSimilarity(MovieSearchResult source, MovieSearchResult target)
