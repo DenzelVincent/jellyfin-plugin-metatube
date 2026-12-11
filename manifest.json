@@ -1,0 +1,45 @@
+[
+  {
+    "guid": "01cc53ec-c415-4108-bbd4-a684a9801a32",
+    "name": "MetaTube",
+    "description": "MetaTube \u5143\u6570\u636e\u63d2\u4ef6\uff08\u4e2a\u4eba\u5206\u652f\uff09\uff1a\u6309\u6f14\u5458\u81ea\u52a8\u521b\u5efa\u5408\u96c6\u3001\u591a\u5f15\u64ce\u7ffb\u8bd1\u3001\u6f14\u5458\u540d\u4f18\u9009\u3002",
+    "overview": "Jellyfin/Emby \u5143\u6570\u636e\u63d2\u4ef6\uff0c\u4f9d\u8d56 MetaTube Server \u63d0\u4f9b\u6570\u636e\u3002",
+    "owner": "DenzelVincent",
+    "category": "Metadata",
+    "imageUrl": "https://raw.githubusercontent.com/DenzelVincent/jellyfin-plugin-metatube/main/Jellyfin.Plugin.MetaTube/thumb.png",
+    "versions": [
+      {
+        "checksum": "6d2a3acf0005eb609df0160ac53556de",
+        "changelog": "\u7531 Actions \u81ea\u52a8\u53d1\u5e03",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/DenzelVincent/jellyfin-plugin-metatube/releases/download/v2026.1211.1505.0/Jellyfin.MetaTube@v2026.1211.1505.0.zip",
+        "timestamp": "2026-12-11T07:06:34Z",
+        "version": "2026.1211.1505.0"
+      },
+      {
+        "checksum": "f18c986a15611789756245c720e14f54",
+        "changelog": "\u7531 Actions \u81ea\u52a8\u53d1\u5e03",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/DenzelVincent/jellyfin-plugin-metatube/releases/download/v2026.1211.1332.0/Jellyfin.MetaTube@v2026.1211.1332.0.zip",
+        "timestamp": "2026-12-11T05:33:05Z",
+        "version": "2026.1211.1332.0"
+      },
+      {
+        "checksum": "1279bd4af7995d24db695301fd3e12d2",
+        "changelog": "\u7531 Actions \u81ea\u52a8\u53d1\u5e03",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/DenzelVincent/jellyfin-plugin-metatube/releases/download/v2026.1211.423.0/Jellyfin.MetaTube@v2026.1211.423.0.zip",
+        "timestamp": "2026-12-11T04:24:14Z",
+        "version": "2026.1211.423.0"
+      },
+      {
+        "checksum": "4c441ad5e59aed055e7a11c387b24873",
+        "changelog": "\u7531 Actions \u81ea\u52a8\u53d1\u5e03",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/DenzelVincent/jellyfin-plugin-metatube/releases/download/v2026.1202.1750.0/Jellyfin.MetaTube@v2026.1202.1750.0.zip",
+        "timestamp": "2026-12-02T13:10:01Z",
+        "version": "2026.1202.1750.0"
+      }
+    ]
+  }
+]
